@@ -33,6 +33,9 @@ export function EditorToolbar() {
           <TabsTrigger value="form" className="text-xs px-3">
             Form
           </TabsTrigger>
+          <TabsTrigger value="diff" className="text-xs px-3">
+            Diff
+          </TabsTrigger>
         </TabsList>
       </Tabs>
       <Button

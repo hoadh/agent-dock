@@ -7,6 +7,7 @@ import {
 import { usePreferencesStore } from "@/stores/preferences-store";
 import { Sidebar } from "@/components/sidebar/sidebar";
 import { EditorArea } from "@/components/editor/editor-area";
+import { InspectorPanel } from "@/components/inspector/inspector-panel";
 
 export function AppShell() {
   const sidebarWidth = usePreferencesStore((s) => s.sidebarWidth);
@@ -50,9 +51,7 @@ export function AppShell() {
           maxSize={35}
           onResize={handleInspectorResize}
         >
-          <div className="h-full bg-muted/30 p-2">
-            <p className="text-xs text-muted-foreground">Inspector</p>
-          </div>
+          <InspectorPanel />
         </ResizablePanel>
       </ResizablePanelGroup>
     </div>

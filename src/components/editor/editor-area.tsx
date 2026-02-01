@@ -7,6 +7,7 @@ import { EditorTabBar } from "./editor-tab-bar";
 import { EditorToolbar } from "./editor-toolbar";
 import { MonacoWrapper } from "./monaco-wrapper";
 import { FormEditor } from "./form-editor";
+import { DiffView } from "./diff-view";
 
 export function EditorArea() {
   const tabs = useEditorStore((s) => s.tabs);
@@ -51,7 +52,9 @@ export function EditorArea() {
       <EditorTabBar />
       <EditorToolbar />
       <div className="flex-1 overflow-hidden">
-        {mode === "raw" ? <MonacoWrapper /> : <FormEditor />}
+        {mode === "raw" && <MonacoWrapper />}
+        {mode === "form" && <FormEditor />}
+        {mode === "diff" && <DiffView />}
       </div>
     </div>
   );

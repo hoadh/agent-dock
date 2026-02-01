@@ -32,6 +32,7 @@ pub fn run() {
             commands::write_config_file,
             commands::search_registry,
             commands::get_items_by_type,
+            commands::delete_config_file,
         ])
         .setup(|app| {
             // Start watching global config dir

@@ -134,3 +134,23 @@ pub fn get_items_by_type(
         .cloned()
         .collect())
 }
+
+#[tauri::command]
+pub fn delete_config_file(
+    state: State<AppState>,
+    path: String,
+) -> Result<(), String> {
+    let resolved = resolve_read_path(&path)?;
+
+    // Create backup before deleting
+    let resolved_str = resolved.to_string_lossy().to_string();
+    crate::config::backup::create_backup(&resolved_str)?;
+
+    std::fs::remove_file(&resolved).map_err(|e| format!("Failed to delete: {}", e))?;
+
+    // Rescan registry
+    let mut registry = state.registry.lock().map_err(|e| e.to_string())?;
+    registry.rescan();
+
+    Ok(())
+}

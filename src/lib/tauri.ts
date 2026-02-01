@@ -16,4 +16,6 @@ export const tauriApi = {
     invoke<ConfigItem[]>("search_registry", { query }),
   getItemsByType: (componentType: ComponentType) =>
     invoke<ConfigItem[]>("get_items_by_type", { componentType }),
+  deleteConfigFile: (path: string) =>
+    invoke<void>("delete_config_file", { path }),
 };

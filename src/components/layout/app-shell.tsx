@@ -5,6 +5,7 @@ import {
   ResizableHandle,
 } from "@/components/ui/resizable";
 import { usePreferencesStore } from "@/stores/preferences-store";
+import { Sidebar } from "@/components/sidebar/sidebar";
 
 export function AppShell() {
   const sidebarWidth = usePreferencesStore((s) => s.sidebarWidth);
@@ -31,9 +32,7 @@ export function AppShell() {
           maxSize={35}
           onResize={handleSidebarResize}
         >
-          <div className="h-full bg-muted/30 p-2">
-            <p className="text-xs text-muted-foreground">Sidebar</p>
-          </div>
+          <Sidebar />
         </ResizablePanel>
 
         <ResizableHandle withHandle />

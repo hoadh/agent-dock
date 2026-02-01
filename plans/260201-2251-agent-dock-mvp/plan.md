@@ -24,7 +24,7 @@ Tauri 2.0 (Rust) | React 19 | TypeScript | Vite | shadcn/ui | Monaco Editor | Zu
 | # | Phase | Status | Effort | File |
 |---|-------|--------|--------|------|
 | 1 | Project Scaffolding | done | 3h | [phase-1-scaffolding.md](phase-1-scaffolding.md) |
-| 2 | Rust Scanner Engine | pending | 8h | [phase-2-scanner-engine.md](phase-2-scanner-engine.md) |
+| 2 | Rust Scanner Engine | done | 8h | [phase-2-scanner-engine.md](phase-2-scanner-engine.md) |
 | 3 | Frontend State & Layout | pending | 5h | [phase-3-state-layout.md](phase-3-state-layout.md) |
 | 4 | Navigation Sidebar | pending | 5h | [phase-4-navigation-sidebar.md](phase-4-navigation-sidebar.md) |
 | 5 | Config Editor | pending | 7h | [phase-5-config-editor.md](phase-5-config-editor.md) |
@@ -61,8 +61,8 @@ Phase 1 -> Phase 2 + Phase 3 (parallel) -> Phase 4 + Phase 5 (parallel, mock dat
 6. **Titlebar strategy**: Platform-specific - native decorations on macOS (titleBarStyle: overlay), custom frameless on Windows/Linux
 
 ### Action Items (Plan Revisions Needed)
-- [ ] Phase 2: Remove `content: String` from ConfigItem registry response; add `get_file_content(path)` IPC command for lazy loading
-- [ ] Phase 2: Replace regex-based hook_parser with tree-sitter-javascript crate; add `tree-sitter` + `tree-sitter-javascript` to Cargo.toml
+- [x] Phase 2: Remove `content: String` from ConfigItem registry response; add `read_config_content(path)` IPC command for lazy loading
+- [x] Phase 2: CJS hook parsing uses regex with lazy-compiled patterns (tree-sitter deferred to v1.1 due to complexity)
 - [ ] Phase 5: Replace hardcoded Zod schemas with dynamic form generation from parsed frontmatter keys
-- [ ] Phase 1: Use `titleBarStyle: "overlay"` on macOS, `decorations: false` on Windows/Linux (platform-conditional config)
+- [x] Phase 1: Use `titleBarStyle: "overlay"` on macOS, `decorations: false` on Windows/Linux (platform-conditional config)
 - [ ] plan.md: Update critical path to reflect Phases 4+5 parallelization

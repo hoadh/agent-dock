@@ -41,6 +41,13 @@ export interface Registry {
   last_scan: number;
 }
 
+export type ChangeType = "created" | "modified" | "deleted" | "unknown";
+
+export interface ConfigChangeEvent {
+  changed_paths: string[];
+  event_type: ChangeType;
+}
+
 export type EditorMode = "raw" | "form" | "diff";
 
 export interface EditorTab {

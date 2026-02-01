@@ -8,6 +8,7 @@ import { EditorToolbar } from "./editor-toolbar";
 import { MonacoWrapper } from "./monaco-wrapper";
 import { FormEditor } from "./form-editor";
 import { DiffView } from "./diff-view";
+import { Dashboard } from "@/components/dashboard/dashboard";
 
 export function EditorArea() {
   const tabs = useEditorStore((s) => s.tabs);
@@ -37,14 +38,7 @@ export function EditorArea() {
   }, []);
 
   if (tabs.length === 0 || !activeTabId) {
-    return (
-      <div className="h-full flex items-center justify-center">
-        <div className="text-center text-muted-foreground">
-          <p className="text-sm">No file open</p>
-          <p className="text-xs mt-1">Select a config from the sidebar</p>
-        </div>
-      </div>
-    );
+    return <Dashboard />;
   }
 
   return (

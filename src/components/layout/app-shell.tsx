@@ -6,6 +6,7 @@ import {
 } from "@/components/ui/resizable";
 import { usePreferencesStore } from "@/stores/preferences-store";
 import { Sidebar } from "@/components/sidebar/sidebar";
+import { EditorArea } from "@/components/editor/editor-area";
 
 export function AppShell() {
   const sidebarWidth = usePreferencesStore((s) => s.sidebarWidth);
@@ -38,9 +39,7 @@ export function AppShell() {
         <ResizableHandle withHandle />
 
         <ResizablePanel defaultSize={100 - sidebarWidth - inspectorWidth}>
-          <div className="h-full flex flex-col">
-            <p className="text-xs text-muted-foreground p-4">Editor</p>
-          </div>
+          <EditorArea />
         </ResizablePanel>
 
         <ResizableHandle withHandle />

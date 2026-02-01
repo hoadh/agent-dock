@@ -10,11 +10,15 @@ import { cn } from "@/lib/utils"
 
 function ResizablePanelGroup({
   className,
+  direction,
   ...props
-}: React.ComponentProps<typeof PanelGroup>) {
+}: React.ComponentProps<typeof PanelGroup> & {
+  direction?: "horizontal" | "vertical"
+}) {
   return (
     <PanelGroup
       data-slot="resizable-panel-group"
+      orientation={direction ?? props.orientation ?? "horizontal"}
       className={cn(
         "flex h-full w-full data-[panel-group-direction=vertical]:flex-col",
         className

@@ -25,7 +25,7 @@ Tauri 2.0 (Rust) | React 19 | TypeScript | Vite | shadcn/ui | Monaco Editor | Zu
 |---|-------|--------|--------|------|
 | 1 | Project Scaffolding | done | 3h | [phase-1-scaffolding.md](phase-1-scaffolding.md) |
 | 2 | Rust Scanner Engine | done | 8h | [phase-2-scanner-engine.md](phase-2-scanner-engine.md) |
-| 3 | Frontend State & Layout | pending | 5h | [phase-3-state-layout.md](phase-3-state-layout.md) |
+| 3 | Frontend State & Layout | done | 5h | [phase-3-state-layout.md](phase-3-state-layout.md) |
 | 4 | Navigation Sidebar | pending | 5h | [phase-4-navigation-sidebar.md](phase-4-navigation-sidebar.md) |
 | 5 | Config Editor | pending | 7h | [phase-5-config-editor.md](phase-5-config-editor.md) |
 | 6 | Scope Diff & Inspector | pending | 5h | [phase-6-scope-diff-inspector.md](phase-6-scope-diff-inspector.md) |

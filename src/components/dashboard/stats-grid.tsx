@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import { Card } from "@/components/ui/card";
 import { useRegistryStore } from "@/stores/registry-store";
 import type { ComponentType } from "@/lib/types";
@@ -26,7 +27,14 @@ const TYPE_CONFIG: Record<ComponentType, { label: string; icon: LucideIcon }> =
   };
 
 export function StatsGrid() {
-  const counts = useRegistryStore((s) => s.getCounts());
+  const items = useRegistryStore((s) => s.items);
+  const counts = useMemo(() => {
+    const c: Record<string, number> = {};
+    for (const item of items) {
+      c[item.component_type] = (c[item.component_type] || 0) + 1;
+    }
+    return c;
+  }, [items]);
 
   return (
     <div className="grid grid-cols-4 gap-3">

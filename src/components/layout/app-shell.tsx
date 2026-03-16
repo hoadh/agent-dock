@@ -29,9 +29,9 @@ export function AppShell() {
     <div className="flex-1 overflow-hidden">
       <ResizablePanelGroup direction="horizontal" className="h-full">
         <ResizablePanel
-          defaultSize={sidebarWidth}
-          minSize={15}
-          maxSize={35}
+          defaultSize={`${sidebarWidth}%`}
+          minSize="15%"
+          maxSize="35%"
           onResize={handleSidebarResize}
         >
           <Sidebar />
@@ -39,16 +39,16 @@ export function AppShell() {
 
         <ResizableHandle withHandle />
 
-        <ResizablePanel defaultSize={100 - sidebarWidth - inspectorWidth}>
+        <ResizablePanel defaultSize={`${100 - sidebarWidth - inspectorWidth}%`}>
           <EditorArea />
         </ResizablePanel>
 
         <ResizableHandle withHandle />
 
         <ResizablePanel
-          defaultSize={inspectorWidth}
-          minSize={15}
-          maxSize={35}
+          defaultSize={`${inspectorWidth}%`}
+          minSize="15%"
+          maxSize="35%"
           onResize={handleInspectorResize}
         >
           <InspectorPanel />
